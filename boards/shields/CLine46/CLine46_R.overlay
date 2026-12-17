@@ -32,6 +32,28 @@
         scale = <1>;
         scale-div = <8>;
     };
+
+    // 精密モード用のランタイム入力プロセッサ。DYA Studio の「トラックボール設定」に
+    // "precise" として現れ、精密モード中の感度(倍率)を再ビルドなしで変えられる。
+    // 下の初期値 1/3 は、一度 Studio で変更するとそちらが保存されて優先される。
+    // processor-label は8文字以内。
+    precision_runtime_input_processor: precision_runtime_input_processor {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "precise";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        scale-multiplier = <1>;
+        scale-divisor = <3>;
+        rotation-degrees = <0>;
+        track-remainders;
+
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+
+        #input-processor-cells = <0>;
+    };
 };
 
 &pinctrl {
@@ -104,7 +126,7 @@
     precision {
         layers = <5>;
         process-next;
-        input-processors = <&zip_xy_scaler 1 3>;
+        input-processors = <&precision_runtime_input_processor>;
     };
 
     scroller {
@@ -119,7 +141,7 @@
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,   //スクロールのX軸反転
             //<&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,   //スクロールのY軸反転
             <&scroll_inertia>,                                  //スクロール慣性
-            <&zip_scroll_scaler 1 8>;                           //スクロール量を1/8倍 (scroll_inertia の scale と一致させる)
+            <&scroll_runtime_input_processor>;                  //スクロール量 (DYA Studio の "scroll" で調整。慣性は別: 下の注意を参照)
     };
 };
 
@@ -141,4 +163,14 @@
     // これはモジュール側が devicetree を走査して自動で追加するので、
     // ここに書く必要はない。scroller の layers を変更しても追従する。
 
+};
+
+// スクロール量のランタイム入力プロセッサの初期値。従来の zip_scroll_scaler 1 8 と同じ 1/8 倍。
+// 一度 DYA Studio で変更すると、そちらが保存されて以後優先される。
+// 注意: 慣性の速さは scroll_inertia の scale / scale-div で決まり、Studio の値は反映されない。
+// Studio で好みの倍率が決まったら、scroll_inertia の scale / scale-div を同じ比に書き換えて
+// 再ビルドすると、慣性中の速さが通常のスクロールと揃う。
+&scroll_runtime_input_processor {
+    scale-multiplier = <1>;
+    scale-divisor = <8>;
 };
