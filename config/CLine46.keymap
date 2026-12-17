@@ -57,74 +57,66 @@
 
         default_layer {
             bindings = <
-&kp TAB      &kp Q     &kp W      &kp E     &kp R                &kp T                                            &kp Y     &kp U   &kp I       &kp O          &kp P       &kp LEFT_BRACKET
-&kp LCTRL    &kp A     &kp S      &kp D     &kp F                &kp G                                            &kp H     &kp J   &kp K       &kp L          &kp MINUS   &kp RIGHT_BRACKET
-&kp LSHIFT   &kp Z     &kp X      &kp C     &kp V                &kp B                                            &kp N     &kp M   &kp COMMA   &kp DOT        &mo 3       &kp RSHIFT
-             &kp ESC   &kp LGUI   &kp LALT  &lt 2 INT_MUHENKAN   &lt 1 SPACE   &mt LSFT INT_HENKAN      &kp RET   &kp BSPC                      &kp NUMBER_9   &kp DEL  
+&kp ESCAPE  &kp Q             &kp W     &kp E     &kp R           &kp T                                    &kp Y     &kp U  &kp I      &kp O             &kp P                  &none
+&kp TAB     &kp A             &kp S     &kp D     &kp F           &kp G                                    &kp H     &kp J  &kp K      &kp L             &lt 3 MINUS            &mo 3
+&kp LSHIFT  &mt LEFT_SHIFT Z  &kp X     &kp C     &kp V           &kp B                                    &kp N     &kp M  &kp COMMA  &kp DOT           &mt RIGHT_SHIFT SLASH  &none
+            &kp LEFT_CONTROL  &kp LGUI  &kp LALT  &kp LANGUAGE_2  &lt 5 LANG1  &lt 4 SPACE    &lt 1 ENTER  &kp BSPC                    &kp LS(NUMBER_2)  &lt 2 ESCAPE
             >;
         };
 
-        
         layer_1 {
             bindings = <
-&kp CARET   &kp EQUAL      &kp NUMBER_7   &kp NUMBER_8   &kp NUMBER_9   &kp AT_SIGN                            &kp LEFT_PARENTHESIS    &kp DOUBLE_QUOTES   &kp RIGHT_PARENTHESIS   &kp SEMI    &kp EXCLAMATION   &kp QMARK
-&kp MINUS   &kp PLUS       &kp NUMBER_4   &kp NUMBER_5   &kp NUMBER_6   &kp HASH                               &kp LEFT_BRACKET        &kp SINGLE_QUOTE    &kp RIGHT_BRACKET       &kp COLON   &kp AMPERSAND     &kp PIPE
-&kp SLASH   &kp ASTERISK   &kp NUMBER_1   &kp NUMBER_2   &kp NUMBER_3   &kp UNDERSCORE                         &kp SLASH               &kp BACKSLASH       &kp COMMA               &kp DOT     &kp DOLLAR        &kp PERCENT
-            &kp ESC        &kp NUMBER_0   &kp DOT        &trans         &trans           &trans      &kp RET   &kp BSPC                                                            &kp DEL     &trans 
+&trans  &kp LS(EQUAL)       &kp LS(NUMBER_3)     &kp LS(NUMBER_6)         &kp LS(NUMBER_1)         &kp LS(SLASH)                        &kp LS(N7)          &kp RIGHT_BRACE      &kp BACKSLASH      &none          &none           &none
+&trans  &kp LS(LEFT_BRACE)  &kp LS(NUMBER_4)     &kp INTERNATIONAL_3      &kp LS(N5)               &kp SEMI                             &kp LS(NUMBER_2)    &kp LS(N8)           &kp LS(N9)         &kp LS(COMMA)  &kp LS(PERIOD)  &none
+&trans  &kp EQUAL           &kp INTERNATIONAL_1  &kp LS(INTERNATIONAL_3)  &kp LS(INTERNATIONAL_1)  &kp SINGLE_QUOTE                     &kp LS(LEFT_BRACE)  &kp LS(RIGHT_BRACE)  &kp LS(BACKSLASH)  &none          &none           &none
+        &trans              &trans               &trans                   &trans                   &trans            &trans    &kp RET  &kp BSPC                                                    &none          &kp DELETE
             >;
         };
-
 
         MOUSE {
             bindings = <
-&trans   &rip_amka   &kp F7   &kp F8   &kp F9   &kp F10                         &kp LC(Y)   &kp LC(C)        &kp LC(V)        &kp LC(X)         &kp LC(P)   &trans
-&trans   &mo 5    &kp F4   &kp F5   &kp F6   &kp F11                         &kp LC(Z)   &mkp MB1         &kp UP_ARROW     &mkp MB2          &kp LC(F)   &trans
-&trans   &mo 7    &kp F1   &kp F2   &kp F3   &kp F12                         &kp LC(A)   &kp LEFT_ARROW   &kp DOWN_ARROW   &kp RIGHT_ARROW   &trans      &trans
-         &trans   &trans   &trans   &trans   &trans    &trans      &kp RET   &kp BSPC                                      &kp HOME          &kp END
+&trans     &trans     &trans     &trans     &mkp MB2   &mkp MB1                    &none   &none     &none     &none     &none      &none
+&trans     &kp LC(A)  &trans     &trans     &kp LC(F)  &trans                      &none   &mkp MB1  &mkp MB3  &mkp MB2  &kp LC(F)  &mo 3
+&kp LC(Y)  &kp RC(Z)  &kp LC(X)  &kp LC(C)  &kp LC(V)  &trans                      &none   &mkp MB5  &none     &mkp MB4  &none      &none
+           &trans     &trans     &trans     &trans     &trans    &trans    &trans  &trans                      &none     &none
             >;
         };
-
 
         SCROLL {
             bindings = <
-&bt BT_CLR       &trans   &trans         &trans         &trans         &trans                                &tog_ls  &trans   &trans   &trans   &trans   &trans
-&bt BT_CLR_ALL   &trans   &bt BT_SEL 4   &trans         &trans         &trans                                &trans   &trans   &trans   &trans   &trans   &trans
-&trans           &trans   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &trans                                &trans   &trans   &trans   &trans   &trans   &trans
-                 &trans   &bt BT_SEL 0   &trans         &trans         &trans   &trans      &studio_unlock   &trans                     &trans   &trans  
+&trans  &trans  &trans  &trans  &trans  &trans                            &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2    &bt BT_SEL 3  &bt BT_SEL 4  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                            &trans        &trans        &trans          &trans        &trans        &trans
+&trans  &trans  &trans  &trans  &trans  &trans                            &bt BT_CLR    &trans        &bt BT_CLR_ALL  &trans        &trans        &trans
+        &trans  &trans  &trans  &trans  &trans  &trans    &studio_unlock  &trans                                      &trans        &trans
             >;
         };
-
 
         layer_4 {
             bindings = <
-&trans   &trans   &trans         &trans         &trans         &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &bt BT_SEL 4   &trans         &trans         &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-         &trans   &bt BT_SEL 0   &trans         &trans         &trans   &trans      &trans   &trans                     &trans   &trans 
+&trans  &trans  &kp F12  &kp F11  &kp F10  &kp F9                    &kp KP_EQUAL      &kp KP_NUMBER_7  &kp KP_NUMBER_8  &kp KP_NUMBER_9  &kp KP_SLASH     &trans
+&trans  &trans  &kp F8   &kp F7   &kp F6   &kp F5                    &kp SINGLE_QUOTE  &kp KP_NUMBER_4  &kp KP_NUMBER_5  &kp KP_NUMBER_6  &kp KP_MINUS     &trans
+&trans  &trans  &kp F4   &kp F3   &kp F2   &kp F1                    &kp KP_NUMBER_0   &kp KP_NUMBER_1  &kp KP_NUMBER_2  &kp KP_NUMBER_3  &kp KP_PLUS      &trans
+        &trans  &trans   &trans   &trans   &trans  &trans    &trans  &trans                                              &kp KP_DOT       &kp KP_ASTERISK
             >;
         };
-
 
         layer_5 {
-            display-name = "PRECISION";
             bindings = <
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans   &trans       
+&trans  &trans  &trans              &kp LG(UP_ARROW)    &trans               &kp LG(PRINTSCREEN)                    &trans    &kp PAGE_UP     &kp UP_ARROW    &kp PAGE_DOWN    &trans   &trans
+&trans  &trans  &kp LG(LEFT_ARROW)  &kp LG(DOWN_ARROW)  &kp LG(RIGHT_ARROW)  &kp PRINTSCREEN                        &kp HOME  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END  &trans
+&trans  &trans  &trans              &trans              &trans               &trans                                 &trans    &trans          &trans          &trans           &trans   &trans
+        &trans  &trans              &trans              &trans               &trans               &trans    &trans  &trans                                    &trans           &trans
             >;
         };
-
 
         layer_6 {
             bindings = <
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-&trans   &trans   &trans   &trans   &trans   &trans                        &trans   &trans   &trans   &trans   &trans   &trans
-         &trans   &trans   &trans   &trans   &trans   &trans      &trans   &trans                     &trans   &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                    &trans  &trans  &trans  &trans  &trans  &trans
+        &trans  &trans  &trans  &trans  &trans  &trans    &trans  &trans                  &trans  &trans
             >;
         };
-
 
         // レイヤー7〜10 はマウスジェスチャー専用の新規レイヤー。
         // このレイヤーにいる間トラックボールはジェスチャー認識に占有され、
