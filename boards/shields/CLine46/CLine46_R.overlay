@@ -174,3 +174,7 @@
     scale-multiplier = <1>;
     scale-divisor = <8>;
 };
+
+&mouse_runtime_input_processor {
+    temp-layer-deactivation-delay-ms = <10000>;
+};
